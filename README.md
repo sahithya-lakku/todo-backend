@@ -87,7 +87,32 @@ Example (register):
 Invoke-RestMethod -Uri https://todo-backend-dzvg.onrender.com/api/auth/register -Method Post -ContentType "application/json" -Body '{"name":"Sahithya","email":"test@example.com","password":"password123"}'
 ```
 
-## Deployment
-- **Database:** MongoDB Atlas (free M0 cluster)
-- **Hosting:** Render.com (free tier), auto-deploys from the `main` branch of this repo
-- Environment variables (`MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`) are set directly in Render's dashboard, not committed to the repo
+Then on GitHub:
+1. Go to https://github.com/new
+2. Create a new repository, e.g. `todo-backend` (don't initialize with a README, since you already have one).
+3. Copy the commands GitHub shows you, or run:
+
+```powershell
+git remote add origin https://github.com/sahithya-lakku/todo-backend.git
+git branch -M main
+git push -u origin main
+```
+
+Your `.env` file will NOT be pushed (it's in `.gitignore`) — that's intentional, so your real secrets stay off GitHub.
+
+## 4. Deployment (free options)
+
+**Database:** MongoDB Atlas (already set up above) — works for both local and deployed use.
+
+**Backend hosting: Render.com (free tier)**
+1. Go to https://render.com and sign in with GitHub.
+2. Click "New +" → "Web Service" → select your `todo-backend` repo.
+3. Settings:
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+4. Under "Environment", add the same variables from your `.env`:
+   - `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`
+   - (Render sets `PORT` automatically, so you don't need to add it)
+5. Click "Create Web Service". Render will build and deploy — you'll get a live URL like `https://todo-backend-xxxx.onrender.com`.
+
+**Alternative:** Railway.app works the same way and is also free-tier friendly if you'd rather use that.
