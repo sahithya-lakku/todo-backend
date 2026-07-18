@@ -150,13 +150,4 @@ Your `.env` file will NOT be pushed (it's in `.gitignore`) — that's intentiona
    - (Render sets `PORT` automatically, so you don't need to add it)
 5. Click "Create Web Service". Render will build and deploy — you'll get a live URL like `https://todo-backend-xxxx.onrender.com`.
 
-Note: Render's free tier spins down after inactivity, so the first request after idle time can take ~30-50 seconds to wake up. That's normal for a free-tier demo.
-
 **Alternative:** Railway.app works the same way and is also free-tier friendly if you'd rather use that.
-
-## 5. Submitting the task
-Once deployed, you'll have:
-- GitHub repo link (code)
-- Live API URL (optional but a nice bonus for the submission)
-
-Include both in your QSkill task submission along with a short note on the endpoints, per the assignment's deadline (6th August 2026).
